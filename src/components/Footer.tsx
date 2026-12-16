@@ -4,8 +4,10 @@ import EmailIcon from "@iconify-react/mdi/email-outline";
 import ArrowUpIcon from "@iconify-react/mdi/arrow-up-bold";
 import { TryHackMeIcon } from "@/components/icons/TryHackMeIcon";
 import { logSocialClick, logSectionView } from "@/services/firebase";
+import { useConsent } from "@/context/consent-context";
 
 function Footer() {
+  const { openPrivacyModal } = useConsent();
   const scrollToTop = () => {
     logSectionView("home");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -37,6 +39,13 @@ function Footer() {
           <p className="font-tertiary text-xs text-foreground/70">
             &copy; {new Date().getFullYear()} TOM SABU. ALL RIGHTS RESERVED.
           </p>
+          <button
+            type="button"
+            onClick={openPrivacyModal}
+            className="min-h-6 font-tertiary text-[11px] font-bold uppercase tracking-wider text-foreground/75 underline decoration-1 underline-offset-2 hover:text-foreground transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          >
+            Privacy &amp; Cookies
+          </button>
         </div>
 
         {/* Right: Social Links & Back-To-Top Button */}
