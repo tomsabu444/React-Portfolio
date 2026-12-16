@@ -4,9 +4,9 @@ import { motion } from "motion/react";
 function ExperiencePage() {
   const experience = [
     {
-      title: "JUNIOR SOFTWARE ENGINEER",
+      title: "FULL STACK SOFTWARE ENGINEER",
       company: "THOPPS TECHNOLOGIES",
-      period: "MAY 2025 – PRESENT",
+      period: "MAY 2025 – DEC 2026",
       type: "FULL-TIME",
       current: true,
       stamp: "ACTIVE_MISSION",
