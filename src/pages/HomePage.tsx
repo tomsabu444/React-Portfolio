@@ -119,8 +119,9 @@ function HomePage() {
 
             {/* Location & Birthdate info on Right */}
             <div className="font-tertiary flex flex-col items-end text-right text-xs xs:text-sm font-medium text-foreground ml-auto">
-              <p>April 19, 2003</p>
-              <span>Kottayam, Kerala, India</span>
+              {/* <p>April 19, 2003</p> */}
+              <span>Al Quoz,</span>
+              <span>Dubai, United Arab Emirates</span>
             </div>
           </motion.div>
         </div>
@@ -234,8 +235,9 @@ function HomePage() {
 
           {/* Location & Birthdate info (Elevated upper on right) */}
           <div className="font-tertiary flex flex-col items-center sm:items-end text-center sm:text-right text-base md:text-lg font-medium text-foreground sm:-mt-12">
-            <p>April 19, 2003</p>
-            <span>Kottayam, Kerala, India</span>
+            {/* <p>April 19, 2003</p> */}
+            <span>Al Quoz</span>
+            <span>Dubai, United Arab Emirates</span>
           </div>
         </motion.div>
       </div>
