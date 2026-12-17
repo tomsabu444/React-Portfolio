@@ -51,17 +51,29 @@ function AboutPage() {
             About Me
           </h2>
 
-          <p className="mt-6 font-tertiary text-base font-medium leading-relaxed text-background/90 md:text-lg">
-            B.Tech graduate in Computer Science and Engineering with a deep
-            passion for full-stack development and cybersecurity. Currently
-            working as a Junior Software Engineer, I specialize in building
-            high-performance web applications using the MERN stack, PostgreSQL, Next.js, and
-            AWS. My expertise spans across modern web frameworks, cloud
-            technologies, and DevOps practices, with a strong focus on
-            implementing CI/CD pipelines and SecOps workflows. I thrive on
-            creating scalable software solutions and continuously exploring
-            innovative technologies to solve real-world problems.
-          </p>
+          <div className="mt-4 inline-flex items-center gap-2 border-2 border-background/80 bg-background/10 px-3 py-1 font-tertiary text-[11px] font-bold uppercase tracking-widest text-background shadow-[2px_2px_0px_0px_rgba(255,255,255,0.2)]">
+            <span className="h-2 w-2 rounded-full bg-background" aria-hidden="true" />
+            DUBAI, UAE &bull; OPEN TO OPPORTUNITIES
+          </div>
+
+          <div className="mt-6 flex flex-col gap-4 font-tertiary text-base font-medium leading-relaxed text-background/90 md:text-lg">
+            <p>
+              B.Tech Computer Science and Engineering graduate based in Dubai,
+              UAE, specializing in full-stack development, cloud infrastructure,
+              and cybersecurity. I build scalable, high-performance web
+              applications with React, Next.js, Node.js, PostgreSQL, and
+              AWS&mdash;backed by hands-on experience in CI/CD pipelines, DevOps,
+              and SecOps workflows.
+            </p>
+            <p>
+              Beyond web applications, I focus on practical problem solving and
+              workflow automation&mdash;connecting tools and eliminating manual
+              bottlenecks with n8n, Python scripting, Cloudflare, and Excel. In
+              the AI-assisted engineering era, I combine solid software
+              fundamentals with modern AI workflows to architect, debug, and
+              ship reliable production solutions faster.
+            </p>
+          </div>
         </motion.div>
 
         {/* Right Column: Hobbies & Passion */}
