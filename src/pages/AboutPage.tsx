@@ -51,10 +51,10 @@ function AboutPage() {
             About Me
           </h2>
 
-          <div className="mt-4 inline-flex items-center gap-2 border-2 border-background/80 bg-background/10 px-3 py-1 font-tertiary text-[11px] font-bold uppercase tracking-widest text-background shadow-[2px_2px_0px_0px_rgba(255,255,255,0.2)]">
+          {/* <div className="mt-4 inline-flex items-center gap-2 border-2 border-background/80 bg-background/10 px-3 py-1 font-tertiary text-[11px] font-bold uppercase tracking-widest text-background shadow-[2px_2px_0px_0px_rgba(255,255,255,0.2)]">
             <span className="h-2 w-2 rounded-full bg-background" aria-hidden="true" />
             DUBAI, UAE &bull; OPEN TO OPPORTUNITIES
-          </div>
+          </div> */}
 
           <div className="mt-6 flex flex-col gap-4 font-tertiary text-base font-medium leading-relaxed text-background/90 md:text-lg">
             <p>

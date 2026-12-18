@@ -17,7 +17,7 @@ function CookieConsentBanner() {
           animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
           exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: prefersReducedMotion ? 0.15 : 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-w-sm z-40 border-2 border-foreground bg-background text-foreground p-4 shadow-[5px_5px_0px_0px_rgba(0,0,0,1)]"
+          className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] sm:inset-x-auto sm:left-6 sm:bottom-6 sm:max-w-sm z-40 border-2 border-foreground bg-background text-foreground p-4 shadow-[5px_5px_0px_0px_rgba(0,0,0,1)]"
         >
           <div className="flex flex-col gap-3">
             <div className="inline-flex w-fit items-center gap-1.5 border-2 border-foreground bg-foreground px-2.5 py-0.5 font-tertiary text-[11px] font-bold uppercase tracking-widest text-background shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] -rotate-1">
