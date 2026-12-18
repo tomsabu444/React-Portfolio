@@ -2,19 +2,72 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { FileText } from "lucide-react";
 import { useConsent } from "@/context/consent-context";
+import ComicResumeBubble from "@/components/ComicResumeBubble";
 
 export const OPEN_RESUME_EVENT = "portfolio:open-resume";
+
+const INITIAL_DELAY_MS = 2500;
+const VISIBLE_DURATION_MS = 8000;
+const REPEAT_INTERVAL_MS = 12000;
+const MAX_APPEARANCES = 3;
 
 function ResumeFab() {
   const { consent } = useConsent();
   const prefersReducedMotion = useReducedMotion();
   const fabRef = useRef<HTMLAnchorElement>(null);
   const [isOverDark, setIsOverDark] = useState(false);
+  const [bubbleTickVisible, setBubbleTickVisible] = useState(false);
+  const [hasOpenedResume, setHasOpenedResume] = useState(false);
 
   // Avoid overlapping the full-width cookie consent banner on small screens while undecided
-  const visibilityClass = consent === null ? "hidden sm:inline-flex" : "inline-flex";
+  const visibilityClass = consent === null ? "hidden sm:flex" : "flex";
 
-  // Invert FAB colors when overlapping the dark About section polygon on the right edge
+  // Silence bubble permanently if visitor navigates directly to #resume
+  useEffect(() => {
+    const onHash = () => {
+      if (window.location.hash.toLowerCase() === "#resume") {
+        setHasOpenedResume(true);
+      }
+    };
+    onHash();
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  // Periodic comic speech bubble cadence (2.5s initial -> 8s visible -> every 12s up to 3 peeks)
+  useEffect(() => {
+    if (hasOpenedResume) return;
+
+    let showTimer = 0;
+    let hideTimer = 0;
+    let count = 0;
+    let cancelled = false;
+
+    const triggerPeek = () => {
+      if (cancelled || count >= MAX_APPEARANCES) return;
+      count += 1;
+      setBubbleTickVisible(true);
+
+      hideTimer = window.setTimeout(() => {
+        if (cancelled) return;
+        setBubbleTickVisible(false);
+
+        if (count < MAX_APPEARANCES) {
+          showTimer = window.setTimeout(triggerPeek, REPEAT_INTERVAL_MS);
+        }
+      }, VISIBLE_DURATION_MS);
+    };
+
+    showTimer = window.setTimeout(triggerPeek, INITIAL_DELAY_MS);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(showTimer);
+      window.clearTimeout(hideTimer);
+    };
+  }, [hasOpenedResume]);
+
+  // Invert FAB & bubble contrast when overlapping the dark About section polygon on the right edge
   useEffect(() => {
     let rafId = 0;
 
@@ -62,32 +115,66 @@ function ResumeFab() {
     };
   }, []);
 
-  const handleClick = () => {
+  const handleOpenResume = () => {
+    setHasOpenedResume(true);
+    setBubbleTickVisible(false);
     if (typeof window !== "undefined" && window.location.hash.toLowerCase() === "#resume") {
       window.dispatchEvent(new CustomEvent(OPEN_RESUME_EVENT));
     }
   };
 
+  const showBubble = bubbleTickVisible && !hasOpenedResume;
+
   const colorClasses = isOverDark
-    ? "border-background bg-background text-foreground shadow-[4px_4px_0px_0px_rgba(255,255,255,0.35)] hover:bg-foreground hover:text-background focus-visible:outline-background"
-    : "border-foreground bg-foreground text-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:bg-background hover:text-foreground focus-visible:outline-foreground";
+    ? "border-background bg-background text-foreground shadow-[4px_4px_0px_0px_rgba(255,255,255,0.35)] focus-visible:outline-background"
+    : "border-foreground bg-foreground text-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] focus-visible:outline-foreground";
 
   return (
-    <motion.a
-      ref={fabRef}
-      href="#resume"
-      aria-label="Resume"
-      onClick={handleClick}
-      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85, y: 12 }}
-      animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: prefersReducedMotion ? 0.15 : 0.3, ease: [0.22, 1, 0.36, 1] }}
-      className={`group fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] sm:right-6 sm:bottom-6 z-40 ${visibilityClass} items-center justify-center h-12 min-w-12 px-[12px] sm:h-14 sm:min-w-14 sm:px-[14px] rounded-full border-2 active:translate-x-[1px] active:translate-y-[1px] transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 ${colorClasses}`}
+    <div
+      className={`fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] sm:right-6 sm:bottom-6 z-40 ${visibilityClass} items-center justify-end`}
     >
-      <span className="hidden sm:inline-block overflow-hidden whitespace-nowrap max-w-0 opacity-0 mr-0 transition-all duration-300 ease-out motion-reduce:transition-none group-hover:max-w-24 group-hover:opacity-100 group-hover:mr-2 group-focus-visible:max-w-24 group-focus-visible:opacity-100 group-focus-visible:mr-2 font-tertiary text-xs font-bold uppercase tracking-widest">
-        Resume
-      </span>
-      <FileText className="h-5 w-5 sm:h-6 sm:w-6 shrink-0" aria-hidden="true" />
-    </motion.a>
+      <ComicResumeBubble
+        visible={showBubble}
+        isOverDark={isOverDark}
+        onOpen={handleOpenResume}
+      />
+
+      <motion.a
+        ref={fabRef}
+        href="#resume"
+        aria-label="Resume"
+        onClick={handleOpenResume}
+        initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85, y: 12 }}
+        animate={
+          prefersReducedMotion
+            ? { opacity: 1 }
+            : showBubble
+              ? { opacity: 1, scale: [1, 0.88, 1.12, 1], rotate: [0, -10, 6, 0], y: 0 }
+              : { opacity: 1, scale: 1, rotate: 0, y: 0 }
+        }
+        whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
+        transition={
+          prefersReducedMotion
+            ? { duration: 0.15 }
+            : showBubble
+              ? { duration: 0.45, ease: [0.22, 1, 0.36, 1] }
+              : { type: "spring", stiffness: 420, damping: 24 }
+        }
+        className={`relative z-10 inline-flex items-center justify-center h-12 w-12 sm:h-14 sm:w-14 rounded-full border-2 transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 ${colorClasses}`}
+      >
+        <motion.span
+          animate={
+            !prefersReducedMotion && showBubble
+              ? { rotate: [0, -14, 10, -5, 0] }
+              : { rotate: 0 }
+          }
+          transition={{ duration: 0.55, delay: 0.05, ease: "easeOut" }}
+          className="inline-flex shrink-0"
+        >
+          <FileText className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+        </motion.span>
+      </motion.a>
+    </div>
   );
 }
 
