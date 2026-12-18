@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Check, Copy, Download, ExternalLink, FileText, X } from "lucide-react";
 import { logResumeClick } from "@/services/firebase";
 import { OPEN_RESUME_EVENT } from "@/components/ResumeFab";
+import Loading from "@/components/ui/Loading";
 import {
   RESUME_DOWNLOAD_URL,
   RESUME_FILENAME,
@@ -16,6 +17,7 @@ function isResumeHash(): boolean {
 
 function ResumeModal() {
   const [isOpen, setIsOpen] = useState<boolean>(() => isResumeHash());
+  const [isFrameLoading, setIsFrameLoading] = useState(true);
   const [copied, setCopied] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -23,9 +25,12 @@ function ResumeModal() {
   // Listen for URL hash changes (#resume) and explicit open events
   useEffect(() => {
     const syncFromHash = () => {
-      setIsOpen(isResumeHash());
+      const open = isResumeHash();
+      if (open) setIsFrameLoading(true);
+      setIsOpen(open);
     };
     const openModal = () => {
+      setIsFrameLoading(true);
       setIsOpen(true);
     };
 
@@ -86,6 +91,7 @@ function ResumeModal() {
 
   const handleClose = useCallback(() => {
     setIsOpen(false);
+    setIsFrameLoading(true);
     if (typeof window !== "undefined" && isResumeHash()) {
       window.history.replaceState(null, "", window.location.pathname + window.location.search);
     }
@@ -176,13 +182,21 @@ function ResumeModal() {
         </div>
 
         {/* Desktop Embedded PDF Preview (>= md) */}
-        <div className="hidden md:block bg-neutral-100">
+        <div className="relative hidden md:block bg-background h-[76vh] min-h-[540px]">
+          {isOpen && isFrameLoading && (
+            <div className="absolute inset-0 z-10 flex items-center justify-center bg-background">
+              <Loading />
+            </div>
+          )}
           {isOpen && (
             <iframe
               src={RESUME_PREVIEW_URL}
               title="Tom Sabu Resume PDF"
               allow="autoplay"
-              className="w-full h-[76vh] min-h-[540px] border-0"
+              onLoad={() => setIsFrameLoading(false)}
+              className={`w-full h-full border-0 bg-neutral-100 transition-opacity duration-200 ${
+                isFrameLoading ? "opacity-0" : "opacity-100"
+              }`}
             />
           )}
         </div>
