@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { FileText } from "lucide-react";
 import GithubIcon from "@iconify-react/mdi/github";
 import LinkedinIcon from "@iconify-react/mdi/linkedin";
 import RadioTowerIcon from "@iconify-react/mdi/radio-tower";
@@ -6,12 +7,20 @@ import { TryHackMeIcon } from "../components/icons/TryHackMeIcon";
 import { MorphingText } from "../components/ui/morphing-text";
 import tom_sabu from "../assets/tom_sabu.webp";
 import { logSocialClick } from "@/services/firebase";
+import { navigateTo } from "@/lib/navigation";
 
 function HomePage() {
   const currentYear = new Date().getFullYear().toString();
   const githubUrl = "https://github.com/tomsabu444";
   const linkedinUrl = "https://www.linkedin.com/in/tomsabu444";
   const tryhackmeUrl = "https://tryhackme.com/p/tomsabu444";
+
+  const handleResumeNav = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+      e.preventDefault();
+      navigateTo("/resume");
+    }
+  };
 
   return (
     <section
@@ -140,6 +149,15 @@ function HomePage() {
               className="font-secondary text-3xl sm:text-4xl text-foreground font-bold fill-foreground"
             />
           </div>
+
+          <a
+            href="/resume"
+            onClick={handleResumeNav}
+            className="mt-2 min-h-10 inline-flex items-center gap-2 border-2 border-foreground bg-foreground px-4 py-1.5 font-tertiary text-xs font-bold uppercase tracking-widest text-background shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:bg-background hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          >
+            <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
+            VIEW RESUME
+          </a>
         </motion.div>
       </div>
 
@@ -230,6 +248,14 @@ function HomePage() {
               className="inline-flex text-foreground transition hover:text-neutral-700"
             >
               <TryHackMeIcon className="h-12 w-12" />
+            </a>
+            <a
+              href="/resume"
+              onClick={handleResumeNav}
+              className="ml-2 min-h-11 inline-flex items-center gap-2 border-2 border-foreground bg-foreground px-4 py-2 font-tertiary text-xs font-bold uppercase tracking-widest text-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:bg-background hover:text-foreground transition-colors -rotate-1 hover:rotate-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+            >
+              <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
+              RESUME
             </a>
           </div>
 

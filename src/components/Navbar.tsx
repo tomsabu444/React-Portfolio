@@ -1,7 +1,8 @@
 import { useState, useCallback, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Home, User, Briefcase, Wrench, Code2, Mail } from "lucide-react";
+import { Home, User, Briefcase, Wrench, Code2, Mail, FileText } from "lucide-react";
 import { logSectionView } from "@/services/firebase";
+import { navigateTo } from "@/lib/navigation";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -309,6 +310,19 @@ export default function Navbar() {
                 onClick={() => scrollToSection(item.id)}
               />
             ))}
+            <a
+              href="/resume"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                  e.preventDefault();
+                  navigateTo("/resume");
+                }
+              }}
+              className="ml-1 inline-flex items-center gap-1.5 px-3 py-1.5 font-tertiary text-xs sm:text-sm font-bold uppercase tracking-wider border-2 border-foreground bg-foreground text-background shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-background hover:text-foreground transition-colors rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+            >
+              <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
+              Resume
+            </a>
           </nav>
 
           {/* Right Action CTA & Mobile Menu Toggle */}
@@ -383,6 +397,17 @@ export default function Navbar() {
                   onClick={() => scrollToSection(item.id)}
                 />
               ))}
+              <LiquidMenuButton
+                label="Resume"
+                icon={FileText}
+                isOpen={mobileMenuOpen}
+                index={NAV_ITEMS.length}
+                isActive={false}
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  navigateTo("/resume");
+                }}
+              />
             </div>
           </motion.div>
         )}
