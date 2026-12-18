@@ -7,7 +7,7 @@ import { MorphingText } from "../components/ui/morphing-text";
 import tom_sabu from "../assets/tom_sabu.webp";
 import { logSocialClick } from "@/services/firebase";
 
-const HERO_TAGLINES = ["Building Systems", "Hunting Threats"];
+const HERO_TAGLINES = ["Building Systems", "Patching Flaws"];
 
 function HomePage() {
   const currentYear = new Date().getFullYear().toString();
