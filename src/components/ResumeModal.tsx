@@ -208,7 +208,7 @@ function ResumeModal() {
               {RESUME_FILENAME}
             </p>
             <p className="font-tertiary text-xs text-foreground/80 leading-relaxed">
-              Open the PDF in your mobile viewer or download a copy directly.
+              View the resume in Google Drive or download a PDF copy directly.
             </p>
           </div>
 
@@ -221,7 +221,7 @@ function ResumeModal() {
               className="min-h-11 inline-flex items-center justify-center gap-2 border-2 border-foreground bg-foreground px-4 py-2 font-tertiary text-xs font-bold uppercase tracking-wider text-background shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:bg-foreground/85 transition-colors"
             >
               <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-              Open Resume PDF
+              View PDF in Google Drive
             </a>
 
             <a
