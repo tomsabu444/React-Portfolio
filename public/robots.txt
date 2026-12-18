@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /resume
-Disallow: /api/resume
 
 Sitemap: https://tomsabu.com/sitemap.xml

@@ -8,10 +8,8 @@ import SendIcon from "@iconify-react/mdi/send-outline";
 import GithubIcon from "@iconify-react/mdi/github";
 import LinkedinIcon from "@iconify-react/mdi/linkedin";
 import RadioTowerIcon from "@iconify-react/mdi/radio-tower";
-import { FileText } from "lucide-react";
 import { TryHackMeIcon } from "@/components/icons/TryHackMeIcon";
 import { logSocialClick } from "@/services/firebase";
-import { navigateTo } from "@/lib/navigation";
 
 function ContactPage() {
   const email = "contact@tomsabu.com";
@@ -194,25 +192,6 @@ function ContactPage() {
                     <span className="flex items-center gap-2.5">
                       <TryHackMeIcon className="w-5 h-5" />
                       TRYHACKME // @tomsabu444
-                    </span>
-                    <span className="text-xs group-hover:translate-x-1 transition-transform">
-                      &rarr;
-                    </span>
-                  </a>
-
-                  <a
-                    href="/resume"
-                    onClick={(e) => {
-                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
-                        e.preventDefault();
-                        navigateTo("/resume");
-                      }
-                    }}
-                    className="flex items-center justify-between border-2 border-foreground bg-foreground p-3 font-tertiary text-sm font-bold text-background shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:bg-background hover:text-foreground transition-all group"
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <FileText className="w-5 h-5 shrink-0" aria-hidden="true" />
-                      RESUME // VIEW &amp; DOWNLOAD
                     </span>
                     <span className="text-xs group-hover:translate-x-1 transition-transform">
                       &rarr;
