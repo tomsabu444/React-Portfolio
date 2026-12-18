@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import MusicIcon from "@iconify-react/mdi/music";
+import FlagVariantIcon from "@iconify-react/mdi/flag-variant";
 import GoogleGamepadIcon from "@iconify-react/mdi/google-gamepad";
 import IdeaIcon from "@iconify-react/mdi/idea";
 
@@ -12,10 +12,10 @@ function AboutPage() {
         "I’m truly passionate about esports and the energy of competitive gaming. The thrill of competition and the community around it always keep me excited and inspired.",
     },
     {
-      title: "Music",
-      icon: MusicIcon,
+      title: "CTF Player",
+      icon: FlagVariantIcon,
       description:
-        "Music is one of my favorite ways to relax and recharge. I love getting lost in melodies and discovering new sounds that match every mood.",
+        "I enjoy playing Capture The Flag challenges on platforms like TryHackMe to sharpen my offensive security, web exploitation, and problem-solving skills.",
     },
     {
       title: "New Innovations",
