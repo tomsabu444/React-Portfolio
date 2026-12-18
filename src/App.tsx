@@ -4,6 +4,8 @@ import HomePage from "@/pages/HomePage";
 import LazySection from "@/components/ui/LazySection";
 import CookieConsentBanner from "@/components/CookieConsentBanner";
 import PrivacyModal from "@/components/PrivacyModal";
+import ResumeModal from "@/components/ResumeModal";
+import ResumeFab from "@/components/ResumeFab";
 import { ConsentProvider } from "@/context/ConsentContext";
 
 const AboutPage = lazy(() => import("@/pages/AboutPage"));
@@ -33,8 +35,10 @@ function App() {
           <ContactPage />
         </LazySection>
       </Layout>
+      <ResumeFab />
       <CookieConsentBanner />
       <PrivacyModal />
+      <ResumeModal />
     </ConsentProvider>
   );
 }

@@ -7,6 +7,8 @@ import { MorphingText } from "../components/ui/morphing-text";
 import tom_sabu from "../assets/tom_sabu.webp";
 import { logSocialClick } from "@/services/firebase";
 
+const HERO_TAGLINES = ["Building Systems", "Hunting Threats"];
+
 function HomePage() {
   const currentYear = new Date().getFullYear().toString();
   const githubUrl = "https://github.com/tomsabu444";
@@ -136,7 +138,7 @@ function HomePage() {
           {/* Role Switcher under image */}
           <div className="w-full flex justify-center max-w-md">
             <MorphingText
-              texts={["Software Engineer", "Security Enthusiast"]}
+              texts={HERO_TAGLINES}
               className="font-secondary text-3xl sm:text-4xl text-foreground font-bold fill-foreground"
             />
           </div>
@@ -167,7 +169,7 @@ function HomePage() {
             {/* Role Switcher */}
             <div className="w-full flex justify-center lg:justify-start">
               <MorphingText
-                texts={["Software Engineer", "Security Enthusiast"]}
+                texts={HERO_TAGLINES}
                 className="font-secondary text-2xl sm:text-3xl md:text-4xl text-foreground font-bold"
               />
             </div>
