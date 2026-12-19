@@ -3,6 +3,7 @@ import {
   applyAnalyticsConsent,
   getStoredAnalyticsConsent,
   initAnalytics,
+  setStoredAnalyticsConsent,
   type AnalyticsConsentStatus,
 } from "@/services/firebase";
 import { ConsentContext } from "@/context/consent-context";
@@ -13,12 +14,23 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
   );
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
 
-  // Initialize analytics on mount only if the visitor previously opted in
+  const isAnalyticsEnabled = consent !== "denied";
+  const isNoticeVisible = consent === null;
+
+  // Initialize analytics on mount by default unless the visitor opted out
   useEffect(() => {
-    if (consent === "granted") {
+    if (isAnalyticsEnabled) {
       void initAnalytics();
     }
-  }, [consent]);
+  }, [isAnalyticsEnabled]);
+
+  const dismissNotice = useCallback(() => {
+    setConsent((prev) => {
+      if (prev === "denied") return prev;
+      setStoredAnalyticsConsent("granted");
+      return "granted";
+    });
+  }, []);
 
   const acceptConsent = useCallback(() => {
     setConsent("granted");
@@ -41,13 +53,26 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
   const value = useMemo(
     () => ({
       consent,
+      isAnalyticsEnabled,
+      isNoticeVisible,
       isPrivacyOpen,
+      dismissNotice,
       acceptConsent,
       declineConsent,
       openPrivacyModal,
       closePrivacyModal,
     }),
-    [consent, isPrivacyOpen, acceptConsent, declineConsent, openPrivacyModal, closePrivacyModal]
+    [
+      consent,
+      isAnalyticsEnabled,
+      isNoticeVisible,
+      isPrivacyOpen,
+      dismissNotice,
+      acceptConsent,
+      declineConsent,
+      openPrivacyModal,
+      closePrivacyModal,
+    ]
   );
 
   return <ConsentContext.Provider value={value}>{children}</ConsentContext.Provider>;

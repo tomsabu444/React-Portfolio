@@ -3,7 +3,10 @@ import type { AnalyticsConsentStatus } from "@/services/firebase";
 
 export interface ConsentContextValue {
   consent: AnalyticsConsentStatus | null;
+  isAnalyticsEnabled: boolean;
+  isNoticeVisible: boolean;
   isPrivacyOpen: boolean;
+  dismissNotice: () => void;
   acceptConsent: () => void;
   declineConsent: () => void;
   openPrivacyModal: () => void;

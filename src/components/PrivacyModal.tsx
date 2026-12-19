@@ -3,7 +3,14 @@ import { ShieldCheck, X } from "lucide-react";
 import { useConsent } from "@/context/consent-context";
 
 function PrivacyModal() {
-  const { consent, isPrivacyOpen, acceptConsent, declineConsent, closePrivacyModal } = useConsent();
+  const {
+    isAnalyticsEnabled,
+    isPrivacyOpen,
+    dismissNotice,
+    acceptConsent,
+    declineConsent,
+    closePrivacyModal,
+  } = useConsent();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -53,15 +60,18 @@ function PrivacyModal() {
     };
   }, []);
 
-  const statusLabel =
-    consent === "granted" ? "Accepted" : consent === "denied" ? "Declined" : "Not set";
+  const statusLabel = isAnalyticsEnabled ? "Enabled" : "Opted Out";
 
-  const handleAccept = () => {
-    acceptConsent();
+  const handleEnable = () => {
+    if (isAnalyticsEnabled) {
+      dismissNotice();
+    } else {
+      acceptConsent();
+    }
     closePrivacyModal();
   };
 
-  const handleDecline = () => {
+  const handleOptOut = () => {
     declineConsent();
     closePrivacyModal();
   };
@@ -111,12 +121,13 @@ function PrivacyModal() {
         <div className="flex flex-col gap-3 font-tertiary text-xs sm:text-sm leading-relaxed text-foreground/90">
           <section className="flex flex-col gap-1">
             <h2 className="font-bold uppercase tracking-wider text-foreground">
-              1. What is collected (opt-in only)
+              1. What is collected
             </h2>
             <p>
-              If you accept analytics cookies, this portfolio uses Google Analytics (setting
-              first-party <code className="font-mono text-xs">_ga</code> cookies) to measure
-              anonymous usage such as section views, project demo clicks, and social link clicks.
+              This portfolio uses Google Analytics (setting first-party{" "}
+              <code className="font-mono text-xs">_ga</code> cookies) by default to measure
+              anonymous usage such as section views, project demo clicks, resume views, and social
+              link clicks.
             </p>
           </section>
 
@@ -125,21 +136,20 @@ function PrivacyModal() {
               2. What is never collected
             </h2>
             <p>
-              No advertising or remarketing cookies are used, no personal data is sold or shared
-              with third-party advertisers, and no analytics scripts load unless you opt in. Your
-              consent choice is stored locally in your browser&apos;s{" "}
-              <code className="font-mono text-xs">localStorage</code>.
+              No advertising or remarketing cookies are used, and no personal data is sold or shared
+              with third-party advertisers. Your analytics preference is stored locally in your
+              browser&apos;s <code className="font-mono text-xs">localStorage</code>.
             </p>
           </section>
 
           <section className="flex flex-col gap-1">
             <h2 className="font-bold uppercase tracking-wider text-foreground">
-              3. Your choices &amp; rights
+              3. Your choices &amp; opt-out
             </h2>
             <p>
-              Under GDPR, ePrivacy, and UAE PDPL, you can decline or withdraw consent at any time
-              below. Declining stops further collection and removes existing{" "}
-              <code className="font-mono text-xs">_ga</code> cookies. For privacy questions, contact{" "}
+              You can opt out of analytics at any time below. Opting out stops further collection
+              and removes existing <code className="font-mono text-xs">_ga</code> cookies. You can
+              re-enable analytics whenever you like, or reach out with privacy questions at{" "}
               <a
                 href="mailto:contact@tomsabu.com"
                 className="font-bold underline decoration-2 underline-offset-2 hover:text-foreground/70"
@@ -155,21 +165,21 @@ function PrivacyModal() {
         <div className="flex flex-wrap items-center justify-end gap-2.5 border-t-2 border-foreground pt-4">
           <button
             type="button"
-            onClick={handleDecline}
+            onClick={handleOptOut}
             className={`min-h-10 px-4 py-1.5 border-2 border-foreground font-tertiary text-xs font-bold uppercase tracking-wider shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground ${
-              consent === "denied"
+              !isAnalyticsEnabled
                 ? "bg-foreground/15 text-foreground"
                 : "bg-background text-foreground hover:bg-foreground/10"
             }`}
           >
-            Decline Analytics
+            Opt Out
           </button>
           <button
             type="button"
-            onClick={handleAccept}
+            onClick={handleEnable}
             className="min-h-10 px-4 py-1.5 border-2 border-foreground bg-foreground font-tertiary text-xs font-bold uppercase tracking-wider text-background shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-foreground/85 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
           >
-            Accept Analytics
+            Enable Analytics
           </button>
         </div>
       </div>
