@@ -58,10 +58,10 @@ export function setStoredAnalyticsConsent(status: AnalyticsConsentStatus): void 
 }
 
 /**
- * Returns true only when the visitor has explicitly opted in to analytics.
+ * Returns true unless the visitor has explicitly opted out of analytics.
  */
 export function hasAnalyticsConsent(): boolean {
-  return getStoredAnalyticsConsent() === "granted";
+  return getStoredAnalyticsConsent() !== "denied";
 }
 
 /**
@@ -99,10 +99,10 @@ export function clearAnalyticsCookies(): void {
 }
 
 /**
- * Safely initializes Google Analytics only after explicit user consent
- * and browser support verification.
- * Dynamically imports firebase/analytics to allow code-splitting and guarantee
- * zero GA4 scripts or cookies load prior to opt-in.
+ * Safely initializes Google Analytics when analytics is enabled
+ * and browser support is verified.
+ * Dynamically imports firebase/analytics to allow code-splitting and
+ * respects visitor opt-out preferences.
  */
 export async function initAnalytics(): Promise<Analytics | null> {
   if (!hasAnalyticsConsent()) return null;
@@ -130,7 +130,7 @@ export async function initAnalytics(): Promise<Analytics | null> {
           setAnalyticsCollectionEnabled(analyticsInstance, !isDev);
 
           if (isDev) {
-            console.log("[Google Analytics] Consent granted, collection disabled in development mode.");
+            console.log("[Google Analytics] Analytics initialized, collection disabled in development mode.");
           }
 
           return analyticsInstance;
@@ -192,7 +192,7 @@ export async function applyAnalyticsConsent(status: AnalyticsConsentStatus): Pro
 
 /**
  * Helper to log custom Google Analytics events dynamically.
- * Short-circuits cleanly if the user has not opted in.
+ * Short-circuits cleanly if the visitor has opted out.
  */
 export async function logAnalyticsEvent(eventName: string, eventParams?: Record<string, unknown>) {
   if (!hasAnalyticsConsent()) return;

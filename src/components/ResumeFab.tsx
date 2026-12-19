@@ -12,15 +12,15 @@ const REPEAT_INTERVAL_MS = 12000;
 const MAX_APPEARANCES = 3;
 
 function ResumeFab() {
-  const { consent } = useConsent();
+  const { isNoticeVisible } = useConsent();
   const prefersReducedMotion = useReducedMotion();
   const fabRef = useRef<HTMLAnchorElement>(null);
   const [isOverDark, setIsOverDark] = useState(false);
   const [bubbleTickVisible, setBubbleTickVisible] = useState(false);
   const [hasOpenedResume, setHasOpenedResume] = useState(false);
 
-  // Avoid overlapping the full-width cookie consent banner on small screens while undecided
-  const visibilityClass = consent === null ? "hidden sm:flex" : "flex";
+  // Avoid overlapping the full-width cookie notice on small screens until dismissed
+  const visibilityClass = isNoticeVisible ? "hidden sm:flex" : "flex";
 
   // Silence bubble permanently if visitor navigates directly to #resume
   useEffect(() => {
