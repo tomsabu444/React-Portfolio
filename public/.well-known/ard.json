@@ -1,0 +1,24 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:tomsabu.com:tomsabu-portfolio:skill",
+      "displayName": "Tom Sabu Portfolio Guide",
+      "type": "application/agent-skills+md",
+      "url": "https://tomsabu.com/.well-known/agent-skills/tomsabu-portfolio/SKILL.md",
+      "description": "Structured Agent Skill providing verified facts about Tom Sabu — Full Stack Software Engineer and Security Enthusiast based in Dubai, UAE — including career experience, technical stack, featured projects, resume access, and contact channels.",
+      "capabilities": [
+        "PortfolioOverview",
+        "TechnicalSkills",
+        "CareerExperience",
+        "ProjectCatalog",
+        "ResumeAndContact"
+      ],
+      "representativeQueries": [
+        "Who is Tom Sabu and what is his software engineering and security background?",
+        "What technical skills, cloud infrastructure, and AI workflow tools does Tom Sabu use?",
+        "What projects and work experience are featured in Tom Sabu's portfolio?",
+        "How can I view Tom Sabu's resume or contact him?"
+      ]
+    }
+  ]
+}
